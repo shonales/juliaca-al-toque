@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery de comida en Juliaca | Juliaca al Toque</title>
+<meta name="description" content="Conoce cómo cotizar tu almuerzo en Juliaca. Revisa la cobertura, las tarifas referenciales y el tiempo estimado antes de confirmar tu pedido.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="estilos.css"><script src="consulta.js" defer></script></head>
+<body><a class="skip" href="#inicio">Ir al contenido</a>
+<header class="wrap nav"><a class="brand" href="#inicio">JULIACA <strong>AL TOQUE</strong></a><nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#tarifas">Tarifas</a><a href="#blog">Blog</a><a href="#consulta">Contacto</a></nav></header>
+<main id="inicio"><section class="hero"><div class="wrap hero-grid"><div><p class="kicker">JULIACA, PUNO · PROTOTIPO ACADÉMICO</p><h1>Delivery de comida en Juliaca</h1><p class="lead">Tu almuerzo, con el precio total claro antes de confirmar. Agrega tu punto de entrega al preparar la consulta.</p><a class="button" href="#consulta">Calcula tu delivery</a></div><img src="assets/almuerzo.jpg" alt="Almuerzo en envase para llevar junto a una bolsa térmica naranja" width="900" height="650" fetchpriority="high"></div></section>
+<section class="wrap section" id="servicios"><p class="kicker">SERVICIOS</p><h2>¿Qué necesitas recibir?</h2><div class="cards"><article><h3>Almuerzos</h3><p>Consulta la disponibilidad de un plato de un comercio de la zona y recibe una cotización antes de confirmar.</p></article><article><h3>Compras por encargo</h3><p>Describe lo que necesitas. La propuesta piloto contempla un solo punto de recojo por pedido.</p></article></div></section>
+<section class="tint" id="tarifas"><div class="wrap section"><h2>Cobertura y tarifas referenciales</h2><p>Zona piloto dentro de Juliaca, por confirmar. La distancia se calcula desde el comercio hasta el lugar de entrega.</p><div class="cards"><article><h3>S/ 5</h3><p>Hasta 2 km de ruta</p></article><article><h3>S/ 6</h3><p>Más de 2 km y hasta 3 km</p></article></div><p>Horario propuesto de almuerzos: lunes a sábado, de 11:00 a 15:00. Tiempo orientativo: 30 a 50 minutos desde la aceptación, sujeto a confirmación.</p></div></section>
+<section class="wrap section" id="blog"><h2>Guías para tu próximo pedido</h2><div class="cards blog"><a href="blog/como-pedir.html">Cómo pedir tu almuerzo por delivery en Juliaca</a><a href="blog/precio-total.html">Qué revisar antes de confirmar un pedido por delivery</a></div></section>
+<section class="tint" id="consulta">
+ <div class="wrap section">
+  <h2>Cotiza y prepara tu consulta</h2>
+  <p>Estima el total y agrega el punto de entrega. La distancia de la ruta y la cobertura se confirman al consultar.</p>
+  <form id="cotizador">
+   <label for="precio">Precio estimado del producto (S/)</label>
+   <input id="precio" type="number" min="0.01" max="500" step="0.01" value="20" required>
+   <label for="distancia">Distancia estimada desde el comercio</label>
+   <select id="distancia">
+    <option value="por-verificar">Por confirmar</option>
+    <option value="5">Hasta 2 km</option>
+    <option value="6">Más de 2 y hasta 3 km</option>
+    <option value="fuera">Más de 3 km</option>
+   </select>
+   <button class="button secondary" type="submit" value="calcular">Calcular total</button>
+   <output id="resultado" role="status" aria-live="polite"></output>
+   <fieldset>
+    <legend>Ubicación de entrega</legend>
+    <label for="mapa">Enlace de Google Maps</label>
+    <input id="mapa" type="url" name="mapa" autocomplete="off" placeholder="https://maps.app.goo.gl/…" aria-describedby="ayuda-mapa">
+    <p id="ayuda-mapa" class="ayuda">Pega un enlace o usa la ubicación de tu dispositivo. La web prepara el mensaje en tu navegador.</p>
+    <button class="button secondary" id="usar-ubicacion" type="button">Usar mi ubicación actual</button>
+    <a id="ver-mapa" target="_blank" rel="noopener noreferrer" hidden>Ver punto en Google Maps</a>
+    <p id="estado-ubicacion" role="status"></p>
+   </fieldset>
+   <label for="pedido">¿Qué quieres pedir? (opcional)</label>
+   <input id="pedido" maxlength="100" autocomplete="off" placeholder="Ej. Un almuerzo">
+   <label for="referencia">Referencia de entrega (opcional)</label>
+   <input id="referencia" maxlength="100" autocomplete="off" placeholder="Ej. Entrada principal">
+   <button class="button" type="submit" value="preparar">Preparar consulta</button>
+   <div id="vista-consulta" hidden>
+    <label for="mensaje">Mensaje para WhatsApp</label>
+    <textarea id="mensaje" rows="7" readonly></textarea>
+    <button class="button secondary" id="copiar-consulta" type="button">Copiar mensaje</button>
+    <p id="estado-copia" role="status"></p>
+   </div>
+  </form>
+  <p>El prototipo prepara el mensaje para que lo copies. El equipo podrá confirmar la tarifa y el tiempo de entrega cuando habilite la atención.</p>
+ </div>
+</section>
+</main><footer class="wrap">Juliaca al Toque · Demostración académica de la Unidad II</footer></body></html>
