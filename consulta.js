@@ -103,6 +103,7 @@ form.addEventListener('submit', (event) => {
   }
   mensaje.value = [
     'Hola, Juliaca al Toque. Quisiera consultar disponibilidad, cobertura y tiempo de entrega.',
+    dia ? 'Día consultado: ' + dia + '.' : '',
     pedido.value.trim() ? 'Pedido: ' + pedido.value.trim() : '',
     'Precio referencial del producto: ' + soles.format(precio) + '.',
     resultado.textContent,
@@ -123,3 +124,20 @@ document.querySelector('#copiar-consulta').addEventListener('click', async () =>
     estadoCopia.textContent = 'Seleccionamos el mensaje para que puedas copiarlo.';
   }
 });
+
+const parametros = new URLSearchParams(location.search);
+const servicio = parametros.get('servicio');
+const plato = parametros.get('plato')?.trim();
+const precioCarta = parametros.get('precio');
+const diaParametro = parametros.get('dia');
+const diasMenu = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const dia = plato && diasMenu.includes(diaParametro) ? diaParametro : '';
+if (plato && plato.length <= pedido.maxLength) {
+  pedido.value = plato;
+  if (/^\d{1,3}(?:\.\d{1,2})?$/.test(precioCarta ?? '')) {
+    const monto = Number(precioCarta);
+    if (monto > 0 && monto <= 500) document.querySelector('#precio').value = monto;
+  }
+}
+if (servicio === 'almuerzo') pedido.value = 'Un almuerzo';
+if (servicio === 'compra') pedido.placeholder = 'Ej. Una compra en el mercado';
