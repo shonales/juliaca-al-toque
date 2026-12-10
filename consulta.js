@@ -8,6 +8,7 @@ const gps = document.querySelector('#usar-ubicacion');
 const verMapa = document.querySelector('#ver-mapa');
 const mensaje = document.querySelector('#mensaje');
 const vista = document.querySelector('#vista-consulta');
+const whatsapp = document.querySelector('#abrir-whatsapp');
 const estado = document.querySelector('#estado-ubicacion');
 const estadoCopia = document.querySelector('#estado-copia');
 const soles = new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'PEN' });
@@ -38,6 +39,7 @@ function actualizarMapa() {
 
 function limpiarConsulta() {
   vista.hidden = true;
+  whatsapp.removeAttribute('href');
   mensaje.value = '';
   estadoCopia.textContent = '';
 }
@@ -110,6 +112,9 @@ form.addEventListener('submit', (event) => {
     'Ubicación de entrega: ' + enlace,
     referencia.value.trim() ? 'Referencia: ' + referencia.value.trim() : ''
   ].filter(Boolean).join(String.fromCharCode(10));
+  const enlaceWhatsapp = new URL('https://wa.me/51984313830');
+  enlaceWhatsapp.searchParams.set('text', mensaje.value);
+  whatsapp.href = enlaceWhatsapp.href;
   vista.hidden = false;
   mensaje.focus();
 });
