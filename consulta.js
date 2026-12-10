@@ -92,7 +92,7 @@ form.addEventListener('submit', (event) => {
     resultado.textContent = 'La tarifa se confirma al revisar la ruta entre el comercio y el destino.';
   } else {
     const tarifa = Number(tramo);
-    resultado.textContent = 'Total referencial: ' + soles.format(precio + tarifa) +
+    resultado.textContent = 'Total estimado: ' + soles.format(precio + tarifa) +
       ' (' + soles.format(precio) + ' de producto y ' + soles.format(tarifa) + ' de delivery).';
   }
 
@@ -107,7 +107,7 @@ form.addEventListener('submit', (event) => {
     'Hola, Juliaca al Toque. Quisiera consultar disponibilidad, cobertura y tiempo de entrega.',
     dia ? 'Día consultado: ' + dia + '.' : '',
     pedido.value.trim() ? 'Pedido: ' + pedido.value.trim() : '',
-    'Precio referencial del producto: ' + soles.format(precio) + '.',
+    'Precio estimado del producto: ' + soles.format(precio) + '.',
     resultado.textContent,
     'Ubicación de entrega: ' + enlace,
     referencia.value.trim() ? 'Referencia: ' + referencia.value.trim() : ''
