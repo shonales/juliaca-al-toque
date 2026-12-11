@@ -166,3 +166,13 @@ textarea { display: block; resize: vertical; }
 @media(max-width: 380px) {
   .masthead nav a { padding-inline: .4rem; font-size: .87rem; }
 }
+
+.social-actions { margin-top: 1rem; }
+.social-text .social-actions .button { margin-top: 0; }
+.nombre-local { display: flex; gap: .85rem; align-items: center; }
+.nombre-local img { width: 3.9rem; height: 3.9rem; flex: 0 0 auto; object-fit: contain; border-radius: .45rem; }
+.directory-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.directory-card { display: flex; flex-direction: column; padding: clamp(1.1rem,3vw,1.7rem); border: 1px solid var(--line); border-radius: .9rem; background: white; }
+.directory-card>p:not(.eyebrow) { color: var(--muted); margin-bottom: 1rem; }
+.directory-actions { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; margin-top: auto; }
+@media(max-width: 650px) { .directory-grid { grid-template-columns: minmax(0,1fr); } }
