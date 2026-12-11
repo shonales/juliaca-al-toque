@@ -24,7 +24,7 @@ p { margin-top: .7rem; }
 .masthead { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .brand { display: inline-flex; align-items: center; color: inherit; gap: .7rem; font: 700 1.18rem/1 var(--body); text-decoration: none; white-space: nowrap; }
 .brand strong { color: var(--teal); }
-.brand-mark { display: grid; place-items: center; width: 2.55rem; height: 2.55rem; border-radius: 50%; background: var(--deep); color: var(--accent); font-size: .83rem; letter-spacing: .06em; }
+.brand-mark { display: block; flex: none; width: 2.75rem; height: 2.75rem; object-fit: contain; }
 nav { display: flex; align-items: center; gap: clamp(.15rem, 1vw, .7rem); flex-wrap: wrap; }
 nav a { text-decoration: none; color: var(--ink); padding: .55rem .8rem; border-radius: .55rem; font-weight: 650; }
 nav a:hover, nav a[aria-current="page"] { background: var(--soft); color: #005751; }
@@ -102,7 +102,7 @@ textarea { display: block; resize: vertical; }
 .site-footer { background: var(--deep); color: #e0eee6; padding-block: 1.7rem; }
 .site-footer a { color: inherit; }
 .site-footer .brand strong { color: #ffd29d; }
-.site-footer .brand-mark { border: 1px solid #668482; }
+
 .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; }
 .site-footer p { font-size: .9rem; }
 @media(max-width: 780px) {
@@ -142,3 +142,27 @@ textarea { display: block; resize: vertical; }
 .buy-notice .button { margin-top: .65rem; }
 @media(max-width: 780px) { .daily-card { grid-template-columns: 1fr; } .daily-card figure img { max-height: 240px; } }
 @media(max-width: 570px) { .restaurant-grid { grid-template-columns: 1fr; } .menu-action { align-items: flex-end; flex-direction: column; } .menu-jump { width: auto; } }
+
+.social-section { display: grid; gap: clamp(1.4rem, 4vw, 3rem); }
+.social-card {
+  display: grid;
+  grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);
+  align-items: center;
+  gap: clamp(1rem,3vw,2.5rem);
+  padding: clamp(1rem,3vw,2rem);
+  min-width: 0;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+}
+.social-card>img { border-radius: .7rem; }
+.social-text .button { margin-top: 1rem; }
+.social-channel { display: flex; align-items: center; gap: .5rem; }
+.social-channel span { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: .4rem; background: var(--soft); font-size: 1.15rem; text-transform: none; }
+@media(max-width: 700px) {
+  .social-card { grid-template-columns: minmax(0,1fr); }
+  .social-card>img { grid-row: 1; }
+}
+@media(max-width: 380px) {
+  .masthead nav a { padding-inline: .4rem; font-size: .87rem; }
+}
