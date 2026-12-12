@@ -176,3 +176,5 @@ textarea { display: block; resize: vertical; }
 .directory-card>p:not(.eyebrow) { color: var(--muted); margin-bottom: 1rem; }
 .directory-actions { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; margin-top: auto; }
 @media(max-width: 650px) { .directory-grid { grid-template-columns: minmax(0,1fr); } }
+
+.social-card>img.tiktok-cover { max-width: 23rem; margin-inline: auto; }
