@@ -15,3 +15,24 @@ for (const aviso of document.querySelectorAll('[data-vigencia]')) {
     Date.now() < campanaNavidad.inicio ? 'La campaña empieza el 11 de diciembre de 2026.' :
       'Esta campaña finalizó. Puedes consultar con la tarifa regular.';
 }
+
+const controlNieve = document.querySelector('.navidad-nieve-control');
+const capaNieve = document.querySelector('.navidad-nieve');
+
+if (controlNieve && capaNieve) {
+  const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function mostrarNieve(activa) {
+    capaNieve.hidden = !activa;
+    controlNieve.setAttribute('aria-pressed', String(activa));
+  }
+
+  function aplicarPreferencia() {
+    controlNieve.hidden = movimientoReducido.matches;
+    mostrarNieve(!movimientoReducido.matches);
+  }
+
+  aplicarPreferencia();
+  movimientoReducido.addEventListener('change', aplicarPreferencia);
+  controlNieve.addEventListener('click', () => mostrarNieve(capaNieve.hidden));
+}

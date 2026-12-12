@@ -219,3 +219,111 @@ textarea { display: block; resize: vertical; }
 @keyframes navidad-foto { from {opacity:.76;transform:scale(1.03)} to{opacity:1;transform:scale(1)} }
 @media(max-width:650px){.promo-grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.hero-copy h1,.hero-navidad img{animation:none}.promo-card{transition:none}.promo-card:hover,.promo-card:focus-within{transform:none}}
+
+/* Guirnaldas, adornos y nieve de la campaña */
+.navidad-ambiente, .site-footer {
+  position: relative;
+  isolation: isolate;
+}
+.navidad-ambiente::before, .site-footer::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 29px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 22px 15px, #fff4cc 0 2px, #ffd481 3px 5px, #f3ad5455 6px, transparent 12px),
+    radial-gradient(circle at 59px 19px, #ffe1d5 0 2px, #ff8d77 3px 5px, #e9656255 6px, transparent 12px),
+    radial-gradient(circle at 96px 15px, #f2fff5 0 2px, #8bddc0 3px 5px, #4ccc9855 6px, transparent 12px),
+    radial-gradient(ellipse 1px 4px at 22px 9px, #b9a27b 70%, transparent),
+    radial-gradient(ellipse 1px 5px at 59px 12px, #b9a27b 70%, transparent),
+    radial-gradient(ellipse 1px 4px at 96px 9px, #b9a27b 70%, transparent),
+    radial-gradient(ellipse 60px 12px at 59px -3px, transparent 92%, #b9a27b 97% 100%, transparent 104%);
+  background-size: 118px 29px;
+  background-repeat: repeat-x;
+}
+.site-footer { padding-top: 2.55rem; }
+.hero-grid { padding-bottom: clamp(2rem, 4vw, 3.5rem); }
+.navidad-cabecera {
+  padding-block: clamp(2.9rem, 6vw, 4.65rem) .5rem;
+  background: radial-gradient(ellipse at top right, #65323a, transparent 60%), #163b34;
+  color: #fffaf0;
+}
+.navidad-cabecera .eyebrow { color: #ffd58c; }
+.navidad-cabecera p:last-child { color: #e4f0e8; }
+.navidad-ambiente > .wrap { position: relative; }
+.navidad-ambiente { overflow: hidden; }
+.navidad-controles {
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: .75rem;
+}
+.navidad-controles:has(button[hidden]) { padding-bottom: 0; }
+.navidad-nieve-control {
+  min-height: 32px;
+  padding: .3rem .75rem;
+  border: 1px solid #e9dfb987;
+  border-radius: 2rem;
+  background: #102d29;
+  color: #fff3d8;
+  font: 650 .79rem/1.3 var(--body);
+  cursor: pointer;
+}
+.navidad-nieve-control[aria-pressed="true"] { background: #305347; }
+.navidad-nieve-control:focus-visible { outline-color: #ffd481; }
+.navidad-nieve { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.navidad-nieve::before, .navidad-nieve::after {
+  content: "";
+  position: absolute;
+  inset: -320px -80px 0;
+  background-repeat: repeat;
+  background-size: 310px 320px;
+  animation: navidad-nevada 21s linear infinite;
+}
+.navidad-nieve::before {
+  background-image:
+    radial-gradient(circle at 31px 65px, #f8fff4 0 1px, transparent 1.8px),
+    radial-gradient(circle at 122px 211px, #fffaf0 0 2px, transparent 3px),
+    radial-gradient(circle at 237px 142px, #eafaf4 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 279px 291px, #fffaf0 0 1px, transparent 1.8px);
+  opacity: .6;
+}
+.navidad-nieve::after {
+  background-image:
+    radial-gradient(circle at 51px 257px, #fffaf0 0 1px, transparent 1.7px),
+    radial-gradient(circle at 132px 113px, #f8fff4 0 1.5px, transparent 2.3px),
+    radial-gradient(circle at 265px 45px, #fffaf0 0 1px, transparent 1.7px);
+  opacity: .43;
+  animation-duration: 32s;
+}
+@keyframes navidad-nevada {
+  from { transform: translateY(0); }
+  50% { transform: translate(26px, 160px); }
+  to { transform: translateY(320px); }
+}
+.promo-card { overflow: hidden; }
+.promo-card .eyebrow { padding-inline-end: 4rem; }
+.promo-card::after {
+  content: "";
+  position: absolute;
+  inset: 0 .8rem auto auto;
+  width: 3.8rem;
+  height: 4.65rem;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 45%, #ffeeab 1px, transparent 4px),
+    radial-gradient(circle at 32% 49%, #ffd58c 0 8px, #bf792d 9px, transparent 10px),
+    radial-gradient(circle at 70% 69%, #fff1c6 1px, transparent 4px),
+    radial-gradient(circle at 73% 74%, #ec9880 0 11px, #992c3b 12px, transparent 13px),
+    linear-gradient(#dba458, #dba458) 32% 0 / 1px 40%,
+    linear-gradient(#dba458, #dba458) 73% 0 / 1px 62%;
+  background-repeat: no-repeat;
+}
+.explore .card { border-top: 3px solid #dba458; }
+.explore .card:nth-child(2) { border-top-color: #ac4b52; }
+.explore .card:nth-child(3) { border-top-color: #538f78; }
+@media (prefers-reduced-motion: reduce) {
+  .navidad-nieve, .navidad-nieve-control { display: none; }
+  .navidad-nieve::before, .navidad-nieve::after { animation: none; }
+}
