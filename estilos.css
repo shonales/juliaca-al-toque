@@ -189,3 +189,33 @@ textarea { display: block; resize: vertical; }
 .sabor-heading span { font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-size: clamp(1.4rem, 4vw, 1.85rem); font-weight: 900; color: #b5262b; }
 .sabor-heading small { font: 800 .85rem/1.1 Georgia, serif; letter-spacing: .045em; color: #795124; text-transform: uppercase; }
 @media(max-width: 700px) { .social-card>img { grid-row: auto; } }
+
+/* Campaña de apertura navideña */
+.nav-ofertas { color: #842a33; }
+.hero { background: radial-gradient(ellipse at 1% 20%, #275b4a 0%, transparent 58%), linear-gradient(112deg,#12342c,#142d39); }
+.hero-navidad { outline: 1px solid #ffda9e80; outline-offset: 5px; }
+.hero-navidad img { animation: navidad-foto .85s ease-out both; }
+.hero .eyebrow { color: #ffd58c; }
+.hero .button:not(.outline), .promo-gratis .button { background: #ffd08a; color: #352211; }
+.hero .button:not(.outline):hover,.promo-gratis .button:hover { background: #ffe2b0; }
+.hero-copy h1 { animation: navidad-entrada .65s ease-out both; }
+.navidad-resumen { padding-bottom: clamp(2rem,4vw,3.6rem); }
+.navidad-resumen + .explore { border-top: 1px solid var(--line); }
+.promo-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.1rem; }
+.promo-card { position:relative; padding:clamp(1.2rem,3.5vw,2.25rem); border-radius:1rem; border:1px solid #d9e2d4; }
+.promo-gratis { background: #18453b; color:#fffaf0; border-color:#18453b; }
+.promo-gratis .eyebrow { color:#ffd58c; }
+.promo-mitad { background:#f8e6e1; color:#50242a; border-color:#e7c5ba; }
+.promo-mitad .eyebrow { color:#842a33; }
+.promo-card h3 { font: 600 clamp(1.8rem,4.3vw,3.1rem)/1.12 var(--heading); }
+.promo-card .button { margin-top: .95rem; }
+.promo-card { transition: transform .2s ease, box-shadow .2s ease; }
+.promo-card:hover,.promo-card:focus-within { transform:translateY(-3px); box-shadow:0 12px 26px #163e321f; }
+.promo-terms { font-size:.95rem; }
+.navidad-terminos>.promo-grid { margin-bottom: 2.2rem; }
+.navidad-terminos li { margin-bottom:.5rem; }
+.navidad-cabecera { background:#eaf1e5; }
+@keyframes navidad-entrada { from {opacity:0;transform:translateY(9px)} to{opacity:1;transform:none} }
+@keyframes navidad-foto { from {opacity:.76;transform:scale(1.03)} to{opacity:1;transform:scale(1)} }
+@media(max-width:650px){.promo-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.hero-copy h1,.hero-navidad img{animation:none}.promo-card{transition:none}.promo-card:hover,.promo-card:focus-within{transform:none}}

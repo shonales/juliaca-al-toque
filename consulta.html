@@ -7,13 +7,13 @@
  <meta name="description" content="Simula el total, agrega una ubicación de Google Maps y prepara tu mensaje de consulta.">
  <meta name="robots" content="noindex">
  <meta name="theme-color" content="#142d39">
- <link rel="stylesheet" href="estilos.css?v=7"><script src="consulta.js?v=5" defer></script>
+ <link rel="stylesheet" href="estilos.css?v=10"><script src="campana.js?v=1" defer></script><script src="consulta.js?v=6" defer></script>
  <link rel="icon" href="assets/logo-juliaca-al-toque.png" type="image/png">
 </head>
 <body>
  <a class="skip" href="#contenido">Ir al contenido</a>
  <header class="site-header"><div class="wrap masthead"><a class="brand" href="index.html"><img class="brand-mark" src="assets/logo-juliaca-al-toque.png" alt="" width="44" height="44"><span>Juliaca <strong>al Toque</strong></span></a>
- <nav aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="servicios.html">Cartas</a><a href="tarifas.html">Tarifas</a><a href="blog/index.html">Blog</a><a href="redes.html">Redes</a><a href="consulta.html" aria-current="page" class="nav-cta">Consulta</a></nav></div></header>
+ <nav aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="servicios.html">Cartas</a><a href="tarifas.html">Tarifas</a><a href="blog/index.html">Blog</a><a class="nav-ofertas" href="ofertas.html">Ofertas</a><a href="redes.html">Redes</a><a href="consulta.html" aria-current="page" class="nav-cta">Consulta</a></nav></div></header>
  <main id="contenido">
  <section class="page-head"><div class="wrap"><p class="eyebrow">COTIZACIÓN Y CONTACTO</p><h1>Prepara tu consulta</h1><p>Estima el total, agrega el punto de entrega y prepara un mensaje para WhatsApp.</p></div></section>
  <section class="wrap section consult-grid">
@@ -27,6 +27,13 @@
     <option value="6">Más de 2 y hasta 3 km</option>
     <option value="fuera">Más de 3 km</option>
    </select>
+   <label for="oferta">Oferta de reparto</label>
+   <select id="oferta" aria-describedby="oferta-ayuda">
+    <option value="">Tarifa normal</option>
+    <option value="primera">Primera compra: delivery gratis</option>
+    <option value="navidad">Navidad: 50% en delivery</option>
+   </select>
+   <p id="oferta-ayuda" class="ayuda">Una oferta por cliente. El cupo y la cobertura se confirman por WhatsApp. <a href="ofertas.html">Ver condiciones</a>.</p>
    <button class="button secondary" type="submit" value="calcular">Calcular total</button>
    <output id="resultado" role="status" aria-live="polite"></output>
    <fieldset>

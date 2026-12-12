@@ -7,20 +7,27 @@
  <meta name="description" content="Conoce cómo cotizar tu almuerzo en Juliaca. Revisa la cobertura, las tarifas estimadas y el tiempo estimado antes de confirmar tu pedido.">
  <meta name="robots" content="noindex">
  <meta name="theme-color" content="#142d39">
- <link rel="stylesheet" href="estilos.css?v=7"><script>const rutas = {servicios:'servicios.html',tarifas:'tarifas.html',blog:'blog/index.html',redes:'redes.html',consulta:'consulta.html'}; const destino = rutas[location.hash.slice(1)]; if (typeof destino === 'string') location.replace(destino);</script>
+ <link rel="stylesheet" href="estilos.css?v=10"><script>const rutas = {servicios:'servicios.html',tarifas:'tarifas.html',blog:'blog/index.html',redes:'redes.html',ofertas:'ofertas.html',consulta:'consulta.html'}; const destino = rutas[location.hash.slice(1)]; if (typeof destino === 'string') location.replace(destino);</script>
  <link rel="icon" href="assets/logo-juliaca-al-toque.png" type="image/png">
+ <script src="campana.js?v=1" defer></script>
 </head>
 <body>
  <a class="skip" href="#contenido">Ir al contenido</a>
  <header class="site-header"><div class="wrap masthead"><a class="brand" href="index.html"><img class="brand-mark" src="assets/logo-juliaca-al-toque.png" alt="" width="44" height="44"><span>Juliaca <strong>al Toque</strong></span></a>
- <nav aria-label="Navegación principal"><a href="index.html" aria-current="page">Inicio</a><a href="servicios.html">Cartas</a><a href="tarifas.html">Tarifas</a><a href="blog/index.html">Blog</a><a href="redes.html">Redes</a><a href="consulta.html" class="nav-cta">Consulta</a></nav></div></header>
+ <nav aria-label="Navegación principal"><a href="index.html" aria-current="page">Inicio</a><a href="servicios.html">Cartas</a><a href="tarifas.html">Tarifas</a><a href="blog/index.html">Blog</a><a class="nav-ofertas" href="ofertas.html">Ofertas</a><a href="redes.html">Redes</a><a href="consulta.html" class="nav-cta">Consulta</a></nav></div></header>
  <main id="contenido">
  <section class="hero"><div class="wrap hero-grid">
-  <div class="hero-copy"><p class="eyebrow">DELIVERY LOCAL · JULIACA, PUNO</p><h1>Delivery de comida en Juliaca</h1><p>¿Poco tiempo entre clases o trabajo? Prepara tu consulta y revisa el costo del almuerzo y del reparto antes de confirmar.</p>
-   <div class="actions"><a class="button" href="consulta.html">Cotiza tu delivery</a><a class="button outline" href="servicios.html">Ver cartas y menú</a></div>
+  <div class="hero-copy"><p class="eyebrow">APERTURA NAVIDEÑA · JULIACA, PUNO</p><h1>Delivery de comida en Juliaca</h1><p>Elige tu almuerzo, comparte tu ubicación y consulta el total por WhatsApp. Por apertura, tu primera entrega puede salir gratis.</p>
+   <div class="actions"><a class="button" href="consulta.html">Cotiza tu delivery</a><a class="button outline" href="ofertas.html">Ver ofertas navideñas</a></div>
   </div>
-  <figure class="hero-visual"><img src="assets/almuerzo.jpg" alt="Almuerzo para llevar junto a una bolsa térmica naranja" width="900" height="600" fetchpriority="high"><figcaption>Almuerzo ilustrativo · Prototipo académico</figcaption></figure>
+  <figure class="hero-visual hero-navidad"><img src="assets/navidad-juliaca.webp" alt="Repartidor con gorro navideño y bolsa para llevar frente a un comercio iluminado" width="1200" height="800" fetchpriority="high"><figcaption>Campaña de apertura · Imagen ilustrativa</figcaption></figure>
  </div></section>
+ <section class="wrap section navidad-resumen" aria-labelledby="ofertas-destacadas">
+ <div class="section-heading"><p class="eyebrow">DEL 11 AL 31 DE DICIEMBRE DE 2026</p><h2 id="ofertas-destacadas">Dos ofertas de apertura</h2><p data-vigencia role="status">Cupos y cobertura por confirmar.</p></div>
+ <div class="promo-grid">
+  <article class="promo-card promo-gratis"><p class="eyebrow">PRIMER PEDIDO · 20 CUPOS</p><h3>Delivery gratis</h3><p>Selecciona esta opción si es tu primera compra.</p><a class="button" href="consulta.html?oferta=primera">Cotizar mi primer pedido</a></article>
+  <article class="promo-card promo-mitad"><p class="eyebrow">POR NAVIDAD · 30 CUPOS</p><h3>50% en delivery</h3><p>El reparto queda en S/ 2,50 o S/ 3, según la ruta.</p><a class="button secondary" href="consulta.html?oferta=navidad">Cotizar con 50%</a></article>
+ </div><p class="promo-terms">Ofertas independientes, sujetas a cupo y cobertura. <a class="text-link" href="ofertas.html">Ver condiciones</a></p></section>
  <section class="wrap section explore"><div class="section-heading"><h2>Antes de hacer tu pedido</h2></div>
  <div class="card-grid three">
   <article class="card"><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l1 12H3L4 9Z"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>Qué hay en la carta</h3><p>Compara dos cartas del patio de comidas o elige un segundo del menú económico.</p><a class="text-link" href="servicios.html">Ver cartas y menú</a></article>

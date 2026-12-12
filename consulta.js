@@ -4,6 +4,7 @@ const mapa = document.querySelector('#mapa');
 const referencia = document.querySelector('#referencia');
 const pedido = document.querySelector('#pedido');
 const distancia = document.querySelector('#distancia');
+const oferta = document.querySelector('#oferta');
 const gps = document.querySelector('#usar-ubicacion');
 const verMapa = document.querySelector('#ver-mapa');
 const mensaje = document.querySelector('#mensaje');
@@ -86,14 +87,21 @@ form.addEventListener('submit', (event) => {
   const tramo = distancia.value;
   const enlace = actualizarMapa();
   if (!mapa.reportValidity()) return;
+  const seleccion = campanaNavidad.vigente() && Object.hasOwn(campanaNavidad.ofertas, oferta.value)
+    ? campanaNavidad.ofertas[oferta.value] : null;
+  const rutaConTarifa = tramo === '5' || tramo === '6';
   if (tramo === 'fuera') {
     resultado.textContent = 'Esta ruta estimada supera el límite propuesto de 3 km para el piloto.';
   } else if (tramo === 'por-verificar') {
     resultado.textContent = 'La tarifa se confirma al revisar la ruta entre el comercio y el destino.';
   } else {
     const tarifa = Number(tramo);
-    resultado.textContent = 'Total estimado: ' + soles.format(precio + tarifa) +
-      ' (' + soles.format(precio) + ' de producto y ' + soles.format(tarifa) + ' de delivery).';
+    const costo = seleccion ? tarifa * (1 - seleccion.descuento) : tarifa;
+    resultado.textContent = 'Total estimado: ' + soles.format(precio + costo) +
+      ' (' + soles.format(precio) + ' de producto y ' + soles.format(costo) + ' de delivery).';
+    if (seleccion) {
+      resultado.textContent += ' Ahorro en delivery: ' + soles.format(tarifa - costo) + '. Sujeto a verificación de cupo.';
+    }
   }
 
   if (event.submitter?.value !== 'preparar') return;
@@ -108,6 +116,7 @@ form.addEventListener('submit', (event) => {
     dia ? 'Día consultado: ' + dia + '.' : '',
     pedido.value.trim() ? 'Pedido: ' + pedido.value.trim() : '',
     'Precio estimado del producto: ' + soles.format(precio) + '.',
+    seleccion && tramo !== 'fuera' ? 'Oferta solicitada: ' + seleccion.nombre + (rutaConTarifa ? '. Favor de confirmar cupo.' : '. Pendiente de verificar ruta y cupo.') : '',
     resultado.textContent,
     'Ubicación de entrega: ' + enlace,
     referencia.value.trim() ? 'Referencia: ' + referencia.value.trim() : ''
@@ -132,6 +141,13 @@ document.querySelector('#copiar-consulta').addEventListener('click', async () =>
 
 const parametros = new URLSearchParams(location.search);
 const servicio = parametros.get('servicio');
+const promocionPedida = parametros.get('oferta');
+if (campanaNavidad.vigente() && Object.hasOwn(campanaNavidad.ofertas, promocionPedida ?? '')) {
+  oferta.value = promocionPedida;
+} else if (!campanaNavidad.vigente()) {
+  for (const opcion of oferta.options) opcion.disabled = Boolean(opcion.value);
+  document.querySelector('#oferta-ayuda').prepend('Campaña no vigente. Se mostrará la tarifa normal. ');
+}
 const plato = parametros.get('plato')?.trim();
 const precioCarta = parametros.get('precio');
 const diaParametro = parametros.get('dia');
