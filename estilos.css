@@ -178,3 +178,14 @@ textarea { display: block; resize: vertical; }
 @media(max-width: 650px) { .directory-grid { grid-template-columns: minmax(0,1fr); } }
 
 .social-card>img.tiktok-cover { max-width: 23rem; margin-inline: auto; }
+
+.social-channel img { width: 2.25rem; height: 2.25rem; object-fit: contain; border-radius: .45rem; }
+.social-channel { gap: .7rem; }
+.local-heading { display: flex; flex-wrap: wrap; gap: .55rem .75rem; align-items: center; min-height: 4.15rem; }
+.local-heading img { flex: none; object-fit: contain; border-radius: .42rem; }
+.local-heading .logo-emblem { width: 3.9rem; height: 3.9rem; }
+.local-heading .logo-wordmark { width: 7rem; height: 3rem; object-fit: cover; }
+.directory-card .sabor-heading { display: flex; flex-direction: column; justify-content: center; min-height: 4.15rem; gap: .2rem; }
+.sabor-heading span { font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-size: clamp(1.4rem, 4vw, 1.85rem); font-weight: 900; color: #b5262b; }
+.sabor-heading small { font: 800 .85rem/1.1 Georgia, serif; letter-spacing: .045em; color: #795124; text-transform: uppercase; }
+@media(max-width: 700px) { .social-card>img { grid-row: auto; } }
